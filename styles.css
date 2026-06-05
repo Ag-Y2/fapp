@@ -1,0 +1,488 @@
+:root {
+  --bg: #0d1117;
+  --bg-soft: #151b23;
+  --panel: rgba(19, 25, 34, 0.86);
+  --panel-strong: rgba(24, 31, 43, 0.94);
+  --line: rgba(255, 255, 255, 0.08);
+  --text: #f6f7fb;
+  --muted: rgba(246, 247, 251, 0.64);
+  --orange: #ff9f43;
+  --green: #53d17d;
+  --pink: #ff4d8d;
+  --blue: #69b7ff;
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.38);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family:
+    "Avenir Next",
+    "SUIT",
+    "Pretendard",
+    "Apple SD Gothic Neo",
+    "Noto Sans KR",
+    sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(255, 159, 67, 0.12), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(255, 77, 141, 0.14), transparent 25%),
+    linear-gradient(160deg, #0b0f14 0%, #111821 48%, #090c12 100%);
+  color: var(--text);
+  position: relative;
+  overflow-x: hidden;
+}
+
+.background-glow {
+  position: fixed;
+  width: 28rem;
+  height: 28rem;
+  filter: blur(80px);
+  pointer-events: none;
+  opacity: 0.38;
+  z-index: 0;
+}
+
+.glow-left {
+  top: -8rem;
+  left: -10rem;
+  background: rgba(105, 183, 255, 0.28);
+}
+
+.glow-right {
+  right: -8rem;
+  bottom: -10rem;
+  background: rgba(255, 77, 141, 0.24);
+}
+
+.app-shell {
+  position: relative;
+  z-index: 1;
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 48px 0 72px;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 28px;
+}
+
+.hero-panel,
+.insight-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.eyebrow,
+.label,
+.phase-badge,
+.milestone-range,
+.milestone-state {
+  font-family:
+    "Avenir Next Condensed",
+    "Arial Narrow",
+    "SUIT",
+    sans-serif;
+  letter-spacing: 0.08em;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--orange);
+  font-size: 0.9rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  line-height: 1.02;
+  max-width: 11ch;
+}
+
+.hero-copy {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.02rem;
+  max-width: 48ch;
+  line-height: 1.7;
+}
+
+.timer-card,
+.insight-card,
+.milestone-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.timer-card {
+  border-radius: 28px;
+  padding: 28px;
+}
+
+.status-row,
+.progress-header,
+.action-row,
+.milestone-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.status-row > div,
+.progress-header > span,
+.milestone-top > span {
+  min-width: 0;
+}
+
+.label {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+#status {
+  margin: 0;
+  font-size: clamp(1.6rem, 2vw, 2rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.phase-badge {
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: rgba(83, 209, 125, 0.12);
+  color: var(--green);
+  border: 1px solid rgba(83, 209, 125, 0.28);
+}
+
+.phase-badge.idle {
+  color: #b6bec9;
+  border-color: rgba(182, 190, 201, 0.18);
+  background: rgba(182, 190, 201, 0.08);
+}
+
+.timer {
+  margin: 26px 0 24px;
+  font-family:
+    "Avenir Next Condensed",
+    "Arial Narrow",
+    "SF Pro Display",
+    sans-serif;
+  font-size: clamp(3.4rem, 8vw, 6rem);
+  line-height: 1;
+  color: var(--orange);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+
+.progress-block {
+  margin-bottom: 26px;
+}
+
+.progress-header {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--orange), var(--pink));
+  transition: width 0.4s ease;
+}
+
+.action-row {
+  flex-wrap: wrap;
+}
+
+button {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  transition:
+    transform 0.18s ease,
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    opacity 0.18s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+.primary-btn,
+.ghost-btn {
+  min-height: 56px;
+  border-radius: 999px;
+  padding: 0 22px;
+  font-weight: 800;
+}
+
+.primary-btn {
+  flex: 1 1 260px;
+  background: linear-gradient(135deg, #ff5c8f, #ff7a59);
+  color: white;
+  box-shadow: 0 18px 30px rgba(255, 92, 143, 0.2);
+}
+
+.ghost-btn {
+  flex: 0 0 auto;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+.insight-card {
+  border-radius: 28px;
+  padding: 28px;
+  min-height: 280px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent),
+    var(--panel-strong);
+}
+
+#stage-title {
+  margin: 0 0 14px;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  line-height: 1.08;
+  max-width: 14ch;
+}
+
+.stage-description {
+  margin: 0;
+  line-height: 1.8;
+  color: rgba(246, 247, 251, 0.82);
+  font-size: 1rem;
+}
+
+.milestone-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.milestone-card {
+  border-radius: 22px;
+  padding: 18px;
+}
+
+.milestone-range,
+.milestone-state {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.milestone-state.is-active {
+  color: var(--orange);
+}
+
+.milestone-state.is-complete {
+  color: var(--green);
+}
+
+.milestone-title {
+  margin: 18px 0 10px;
+  font-size: 1.05rem;
+}
+
+.milestone-copy {
+  margin: 0;
+  color: rgba(246, 247, 251, 0.76);
+  line-height: 1.6;
+  font-size: 0.94rem;
+}
+
+.milestone-card.active {
+  border-color: rgba(255, 159, 67, 0.28);
+  background: rgba(255, 159, 67, 0.08);
+}
+
+.milestone-card.complete {
+  border-color: rgba(83, 209, 125, 0.2);
+}
+
+@media (max-width: 980px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+    width: min(100% - 28px, 760px);
+    padding: 28px 0 48px;
+    gap: 22px;
+  }
+
+  h1 {
+    max-width: 14ch;
+  }
+
+  .insight-card {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    background:
+      radial-gradient(circle at top left, rgba(255, 159, 67, 0.1), transparent 32%),
+      radial-gradient(circle at bottom right, rgba(255, 77, 141, 0.12), transparent 28%),
+      linear-gradient(180deg, #0b0f14 0%, #111821 56%, #090c12 100%);
+  }
+
+  .app-shell {
+    width: min(100% - 24px, 1180px);
+    gap: 16px;
+    padding: max(16px, env(safe-area-inset-top)) 0
+      calc(28px + env(safe-area-inset-bottom));
+  }
+
+  .timer-card,
+  .insight-card {
+    padding: 20px;
+    border-radius: 22px;
+  }
+
+  .milestone-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .hero-panel,
+  .insight-panel {
+    gap: 16px;
+  }
+
+  .eyebrow {
+    font-size: 0.78rem;
+  }
+
+  h1 {
+    font-size: clamp(1.9rem, 9vw, 2.6rem);
+    line-height: 1.06;
+    max-width: none;
+  }
+
+  .hero-copy {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .status-row {
+    align-items: flex-start;
+  }
+
+  .phase-badge {
+    flex-shrink: 0;
+    padding: 7px 10px;
+    font-size: 0.72rem;
+  }
+
+  #status {
+    font-size: 1.32rem;
+  }
+
+  .timer {
+    margin: 22px 0 20px;
+    font-size: clamp(2.8rem, 16vw, 4rem);
+  }
+
+  .progress-block {
+    margin-bottom: 20px;
+  }
+
+  .progress-header {
+    font-size: 0.82rem;
+    gap: 10px;
+  }
+
+  .progress-track {
+    height: 10px;
+  }
+
+  .action-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .primary-btn,
+  .ghost-btn {
+    width: 100%;
+    min-height: 52px;
+    padding: 0 18px;
+  }
+
+  #stage-title {
+    font-size: clamp(1.45rem, 8vw, 2rem);
+    max-width: none;
+  }
+
+  .stage-description {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .milestone-card {
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .milestone-title {
+    margin: 14px 0 8px;
+    font-size: 1rem;
+  }
+
+  .milestone-copy {
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+}
+
+@media (max-width: 420px) {
+  .app-shell {
+    width: min(100% - 18px, 1180px);
+  }
+
+  .timer-card,
+  .insight-card {
+    padding: 18px;
+    border-radius: 20px;
+  }
+
+  .status-row,
+  .milestone-top {
+    gap: 10px;
+  }
+
+  .timer {
+    font-size: clamp(2.45rem, 15vw, 3.4rem);
+  }
+
+  .label,
+  .milestone-range,
+  .milestone-state {
+    font-size: 0.72rem;
+  }
+}

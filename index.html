@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fasting Flow</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="background-glow glow-left"></div>
+    <div class="background-glow glow-right"></div>
+
+    <main class="app-shell">
+      <section class="hero-panel">
+        <p class="eyebrow">FASTING FLOW</p>
+        <h1>숫자만 보는 타이머 말고, 지금 몸의 흐름까지 보이는 단식 웹앱</h1>
+        <p class="hero-copy">
+          마지막 식사 이후 시간을 추적하고, 현재 구간에 맞는 몸 상태 안내를 함께
+          보여줍니다.
+        </p>
+
+        <div class="timer-card">
+          <div class="status-row">
+            <div>
+              <p class="label">현재 상태</p>
+              <h2 id="status">단식 시작 전</h2>
+            </div>
+            <span id="phase-badge" class="phase-badge idle">READY</span>
+          </div>
+
+          <div id="timer" class="timer">00:00:00</div>
+
+          <div class="progress-block">
+            <div class="progress-header">
+              <span>현재 단계 진행도</span>
+              <span id="progress-text">대기 중</span>
+            </div>
+            <div class="progress-track">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button id="start-btn" class="primary-btn" type="button">
+              방금 밥 먹었습니다
+            </button>
+            <button id="reset-btn" class="ghost-btn" type="button">
+              초기화
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="insight-panel">
+        <div class="insight-card">
+          <p class="label">BODY INSIGHT</p>
+          <h3 id="stage-title">단식 가이드를 준비했어요</h3>
+          <p id="stage-description" class="stage-description">
+            식사를 마친 뒤 시작 버튼을 누르면 시간에 따라 달라지는 단식 단계 안내가
+            여기에 표시됩니다.
+          </p>
+        </div>
+
+        <div class="milestone-grid" id="milestone-grid"></div>
+      </section>
+    </main>
+
+    <template id="milestone-template">
+      <article class="milestone-card">
+        <div class="milestone-top">
+          <span class="milestone-range"></span>
+          <span class="milestone-state">예정</span>
+        </div>
+        <h4 class="milestone-title"></h4>
+        <p class="milestone-copy"></p>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
