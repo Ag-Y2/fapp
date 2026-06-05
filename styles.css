@@ -219,6 +219,10 @@ h1 {
   flex-wrap: wrap;
 }
 
+.hidden {
+  display: none !important;
+}
+
 button {
   appearance: none;
   border: 0;
@@ -255,6 +259,17 @@ button:hover {
   background: transparent;
   color: var(--text);
   border: 1px solid var(--line);
+}
+
+.install-btn {
+  margin-top: 14px;
+  min-height: 48px;
+  width: 100%;
+  border-radius: 18px;
+  background: rgba(105, 183, 255, 0.08);
+  color: #cfe7ff;
+  border: 1px solid rgba(105, 183, 255, 0.18);
+  font-weight: 700;
 }
 
 .insight-card {
@@ -432,6 +447,11 @@ button:hover {
     width: 100%;
     min-height: 52px;
     padding: 0 18px;
+  }
+
+  .install-btn {
+    min-height: 50px;
+    margin-top: 10px;
   }
 
   #stage-title {

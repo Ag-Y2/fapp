@@ -78,16 +78,31 @@ const milestoneGridElement = document.getElementById("milestone-grid");
 const milestoneTemplate = document.getElementById("milestone-template");
 const startButton = document.getElementById("start-btn");
 const resetButton = document.getElementById("reset-btn");
+const installButton = document.getElementById("install-btn");
 
 let startTime = readStartTime();
 let timerId = null;
+let deferredInstallPrompt = null;
 
 startButton.addEventListener("click", startFasting);
 resetButton.addEventListener("click", resetFasting);
+installButton.addEventListener("click", installApp);
 
 renderMilestones();
 render();
 startTimerIfNeeded();
+registerServiceWorker();
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  installButton.classList.remove("hidden");
+});
+
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  installButton.classList.add("hidden");
+});
 
 function readStartTime() {
   const value = window.localStorage.getItem(STORAGE_KEY);
@@ -106,6 +121,17 @@ function resetFasting() {
   window.localStorage.removeItem(STORAGE_KEY);
   stopTimer();
   render();
+}
+
+async function installApp() {
+  if (!deferredInstallPrompt) {
+    return;
+  }
+
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  installButton.classList.add("hidden");
 }
 
 function startTimerIfNeeded() {
@@ -220,5 +246,17 @@ function updateMilestoneStates(hours) {
     } else {
       stateElement.textContent = "예정";
     }
+  });
+}
+
+function registerServiceWorker() {
+  if (!("serviceWorker" in navigator)) {
+    return;
+  }
+
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {
+      // Keep the app usable even if service worker registration fails.
+    });
   });
 }
