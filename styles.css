@@ -252,6 +252,7 @@ button:hover {
   background: linear-gradient(135deg, #ff5c8f, #ff7a59);
   color: white;
   box-shadow: 0 18px 30px rgba(255, 92, 143, 0.2);
+  font-size: 0.98rem;
 }
 
 .ghost-btn {
@@ -445,8 +446,14 @@ button:hover {
   .primary-btn,
   .ghost-btn {
     width: 100%;
-    min-height: 52px;
-    padding: 0 18px;
+    min-height: 48px;
+    padding: 0 16px;
+    font-size: 0.93rem;
+  }
+
+  .primary-btn {
+    flex-basis: auto;
+    box-shadow: 0 12px 20px rgba(255, 92, 143, 0.16);
   }
 
   .install-btn {
@@ -498,6 +505,12 @@ button:hover {
 
   .timer {
     font-size: clamp(2.45rem, 15vw, 3.4rem);
+  }
+
+  .primary-btn,
+  .ghost-btn,
+  .install-btn {
+    letter-spacing: -0.01em;
   }
 
   .label,
