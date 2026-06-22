@@ -68,6 +68,7 @@ const stages = [
 ];
 
 const timerElement = document.getElementById("timer");
+const startTimeTextElement = document.getElementById("start-time-text");
 const statusElement = document.getElementById("status");
 const phaseBadgeElement = document.getElementById("phase-badge");
 const progressTextElement = document.getElementById("progress-text");
@@ -153,6 +154,7 @@ function stopTimer() {
 function render() {
   if (startTime == null) {
     timerElement.textContent = "00:00:00";
+    startTimeTextElement.textContent = "아직 기록 없음";
     statusElement.textContent = "단식 시작 전";
     phaseBadgeElement.textContent = "READY";
     phaseBadgeElement.classList.add("idle");
@@ -177,6 +179,7 @@ function render() {
     String(elapsedMinutes).padStart(2, "0"),
     String(elapsedSeconds).padStart(2, "0"),
   ].join(":");
+  startTimeTextElement.textContent = formatStartTime(startTime);
 
   statusElement.textContent = stage.title;
   phaseBadgeElement.textContent = stage.badge;
@@ -247,6 +250,17 @@ function updateMilestoneStates(hours) {
       stateElement.textContent = "예정";
     }
   });
+}
+
+function formatStartTime(timestamp) {
+  return new Intl.DateTimeFormat("ko-KR", {
+    month: "long",
+    day: "numeric",
+    weekday: "short",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  }).format(new Date(timestamp));
 }
 
 function registerServiceWorker() {

@@ -189,6 +189,30 @@ h1 {
   letter-spacing: -0.04em;
 }
 
+.meal-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 22px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.meal-meta-label {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.meal-meta-value {
+  font-size: 0.98rem;
+  font-weight: 700;
+  text-align: right;
+  color: var(--text);
+}
+
 .progress-block {
   margin-bottom: 26px;
 }
@@ -422,6 +446,23 @@ button:hover {
   .timer {
     margin: 22px 0 20px;
     font-size: clamp(2.8rem, 16vw, 4rem);
+  }
+
+  .meal-meta {
+    margin-bottom: 18px;
+    padding: 12px 14px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .meal-meta-label,
+  .meal-meta-value {
+    font-size: 0.9rem;
+  }
+
+  .meal-meta-value {
+    text-align: left;
   }
 
   .progress-block {
