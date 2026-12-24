@@ -149,7 +149,7 @@ function readStartTime() {
 
 function showCurrentPage() {
   const requested = window.location.hash.slice(1);
-  const page = ["timer", "insight", "history"].includes(requested) ? requested : "timer";
+  const page = ["timer", "insight", "history", "install"].includes(requested) ? requested : "timer";
   document.querySelectorAll(".app-page").forEach((element) => {
     element.hidden = element.id !== `page-${page}`;
   });

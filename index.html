@@ -3,11 +3,31 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fasting Flow</title>
+    <title>Fasting Flow | 간헐적 단식 타이머와 기록</title>
     <meta
       name="description"
-      content="마지막 식사 이후 시간을 추적하고, 단식 단계별 몸 상태를 함께 보여주는 설치형 웹앱"
+      content="간헐적 단식 시간을 기록하고 16:8부터 36시간까지 목표를 설정하세요. 남은 시간과 단식 기록을 한눈에 확인하는 무료 단식 타이머입니다."
     />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Fasting Flow" />
+    <meta property="og:title" content="Fasting Flow | 간헐적 단식 타이머와 기록" />
+    <meta property="og:description" content="식사 시간을 기록하고 단식 목표까지 남은 시간과 날짜별 기록을 확인하세요." />
+    <meta property="og:locale" content="ko_KR" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Fasting Flow | 간헐적 단식 타이머와 기록" />
+    <meta name="twitter:description" content="식사 시간을 기록하고 단식 목표까지 남은 시간과 날짜별 기록을 확인하세요." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Fasting Flow",
+        "description": "식사 시간과 단식 목표, 남은 시간 및 날짜별 단식 기록을 관리하는 웹앱",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "웹 브라우저",
+        "inLanguage": "ko"
+      }
+    </script>
     <meta name="theme-color" content="#111821" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -24,7 +44,7 @@
     <main class="app-shell">
       <section class="hero-panel app-page" id="page-timer" aria-labelledby="timer-page-title">
         <p class="eyebrow">FASTING FLOW</p>
-        <h1 id="timer-page-title">나의 단식, 지금부터</h1>
+        <h1 id="timer-page-title">나의 간헐적 단식 타이머</h1>
         <p class="hero-copy">
           식사 시간을 기록하고 목표까지의 흐름을 확인하세요.
         </p>
@@ -93,9 +113,6 @@
             </button>
           </div>
 
-          <button id="install-btn" class="install-btn hidden" type="button">
-            앱으로 설치
-          </button>
         </div>
       </section>
 
@@ -136,12 +153,43 @@
         <div id="history-list"><p class="history-empty">달력에서 날짜를 선택하면 단식 기록을 볼 수 있어요.</p></div>
       </div>
     </section>
+    <section class="install-page app-page" id="page-install" aria-labelledby="install-title" hidden>
+      <div class="page-heading">
+        <p class="eyebrow">ADD TO HOME SCREEN</p>
+        <h1 id="install-title">홈 화면에 추가하기</h1>
+        <p class="hero-copy">Fasting Flow를 홈 화면에 추가하면 앱처럼 편하게 열 수 있어요.</p>
+      </div>
+      <button id="install-btn" class="install-btn hidden" type="button">앱으로 설치</button>
+      <article class="install-guide">
+        <p class="install-platform">iPhone · iPad</p>
+        <h2>Safari에서 추가하기</h2>
+        <ol>
+          <li>Safari에서 이 사이트를 엽니다.</li>
+          <li>화면 아래 또는 위의 <strong>공유 버튼</strong> (네모와 위쪽 화살표)을 누릅니다.</li>
+          <li>메뉴를 아래로 내려 <strong>홈 화면에 추가</strong>를 선택합니다.</li>
+          <li>이름을 확인하고 <strong>추가</strong>를 누릅니다.</li>
+        </ol>
+        <p class="install-tip">홈 화면에 추가가 보이지 않으면 공유 메뉴를 끝까지 내려 확인해 주세요.</p>
+      </article>
+      <article class="install-guide">
+        <p class="install-platform">Android</p>
+        <h2>Chrome에서 추가하기</h2>
+        <ol>
+          <li>Chrome에서 이 사이트를 엽니다.</li>
+          <li>오른쪽 위의 <strong>더보기 메뉴 (⋮)</strong>를 누릅니다.</li>
+          <li><strong>홈 화면에 추가</strong> 또는 <strong>앱 설치</strong>를 선택합니다.</li>
+          <li>화면의 안내에 따라 설치 또는 추가를 완료합니다.</li>
+        </ol>
+        <p class="install-tip">메뉴 이름은 기기와 브라우저 버전에 따라 조금 다를 수 있어요.</p>
+      </article>
+    </section>
     </main>
 
     <nav class="bottom-nav" aria-label="주요 메뉴">
       <a href="#timer" data-page="timer" aria-current="page"><span aria-hidden="true">◷</span>타이머</a>
       <a href="#insight" data-page="insight"><span aria-hidden="true">✦</span>단식 단계</a>
       <a href="#history" data-page="history"><span aria-hidden="true">▦</span>기록</a>
+      <a href="#install" data-page="install"><span aria-hidden="true">⌂</span>설치 안내</a>
     </nav>
 
     <template id="milestone-template">

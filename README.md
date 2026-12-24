@@ -27,3 +27,9 @@ http://localhost:4173
 
 - PWA install and service worker do not work from `file://`
 - Use `localhost` or a deployed HTTPS URL
+
+## Search visibility
+
+- The site includes Korean search and sharing metadata, WebApplication structured data, and `robots.txt`.
+- Once the public HTTPS address is known, add that address as the canonical URL and `og:url`, create a `sitemap.xml` using the public URL, and reference it in `robots.txt`.
+- Submit the deployed site and sitemap to search engine webmaster tools. Indexing is controlled by each search engine.
