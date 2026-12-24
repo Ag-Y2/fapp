@@ -1,4 +1,4 @@
-const CACHE_NAME = "fasting-flow-v1";
+const CACHE_NAME = "fasting-flow-v5";
 const APP_SHELL = [
   "./",
   "./index.html",

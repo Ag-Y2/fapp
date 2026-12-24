@@ -1,4 +1,7 @@
 const STORAGE_KEY = "fastingStartTime";
+const GOAL_STORAGE_KEY = "fastingGoalHours";
+const HISTORY_STORAGE_KEY = "fastingHistory";
+const GOALS = [12, 14, 16, 18, 20, 24, 36];
 
 const stages = [
   {
@@ -80,17 +83,51 @@ const milestoneTemplate = document.getElementById("milestone-template");
 const startButton = document.getElementById("start-btn");
 const resetButton = document.getElementById("reset-btn");
 const installButton = document.getElementById("install-btn");
+const mealForm = document.getElementById("meal-form");
+const mealInput = document.getElementById("meal-time");
+const mealError = document.getElementById("meal-error");
+const goalSelect = document.getElementById("fasting-goal");
+const goalStatus = document.getElementById("goal-status");
+const goalEndTime = document.getElementById("goal-end-time");
+const goalProgress = document.getElementById("goal-progress");
+const goalProgressFill = document.getElementById("goal-progress-fill");
+const calendarMonth = document.getElementById("calendar-month");
+const calendarGrid = document.getElementById("calendar-grid");
+const historyDate = document.getElementById("history-date");
+const historyList = document.getElementById("history-list");
+const pageLinks = document.querySelectorAll(".bottom-nav a");
 
 let startTime = readStartTime();
+let goalHours = Number(window.localStorage.getItem(GOAL_STORAGE_KEY));
+if (!GOALS.includes(goalHours)) goalHours = 16;
+goalSelect.value = String(goalHours);
 let timerId = null;
 let deferredInstallPrompt = null;
+let lastHistoryMinute = -1;
+let history = readHistory();
+let calendarDate = new Date();
+calendarDate = new Date(calendarDate.getFullYear(), calendarDate.getMonth(), 1);
+let selectedDate = dateKey(new Date());
 
 startButton.addEventListener("click", startFasting);
 resetButton.addEventListener("click", resetFasting);
 installButton.addEventListener("click", installApp);
+mealForm.addEventListener("submit", saveMealTime);
+mealInput.addEventListener("input", () => { mealError.textContent = ""; });
+goalSelect.addEventListener("change", () => {
+  goalHours = Number(goalSelect.value);
+  window.localStorage.setItem(GOAL_STORAGE_KEY, String(goalHours));
+  render();
+  renderCalendar();
+});
+document.getElementById("prev-month").addEventListener("click", () => changeMonth(-1));
+document.getElementById("next-month").addEventListener("click", () => changeMonth(1));
+window.addEventListener("hashchange", showCurrentPage);
 
 renderMilestones();
 render();
+renderCalendar();
+showCurrentPage();
 startTimerIfNeeded();
 registerServiceWorker();
 
@@ -110,18 +147,136 @@ function readStartTime() {
   return value ? Number(value) : null;
 }
 
+function showCurrentPage() {
+  const requested = window.location.hash.slice(1);
+  const page = ["timer", "insight", "history"].includes(requested) ? requested : "timer";
+  document.querySelectorAll(".app-page").forEach((element) => {
+    element.hidden = element.id !== `page-${page}`;
+  });
+  pageLinks.forEach((link) => {
+    if (link.dataset.page === page) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  window.scrollTo(0, 0);
+}
+
 function startFasting() {
-  startTime = Date.now();
+  finishFasting();
+  setStartTime(Date.now());
+}
+
+function saveMealTime(event) {
+  event.preventDefault();
+  const timestamp = new Date(mealInput.value).getTime();
+  if (!Number.isFinite(timestamp) || timestamp > Date.now()) {
+    mealError.textContent = "현재 이전의 식사 시간을 입력해주세요.";
+    return;
+  }
+  mealError.textContent = "";
+  setStartTime(timestamp);
+}
+
+function setStartTime(timestamp) {
+  startTime = timestamp;
   window.localStorage.setItem(STORAGE_KEY, String(startTime));
   render();
+  selectedDate = dateKey(new Date(startTime));
+  calendarDate = new Date(new Date(startTime).getFullYear(), new Date(startTime).getMonth(), 1);
+  renderCalendar();
   startTimerIfNeeded();
 }
 
 function resetFasting() {
+  finishFasting();
   startTime = null;
   window.localStorage.removeItem(STORAGE_KEY);
+  mealInput.value = "";
+  mealError.textContent = "";
   stopTimer();
   render();
+  renderCalendar();
+}
+
+function readHistory() {
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(HISTORY_STORAGE_KEY) || "[]");
+    return Array.isArray(saved) ? saved.filter((item) =>
+      Number.isFinite(item.start) && Number.isFinite(item.end) && item.end >= item.start && GOALS.includes(item.goal)
+    ) : [];
+  } catch {
+    return [];
+  }
+}
+
+function finishFasting() {
+  if (startTime == null) return;
+  history.push({ start: startTime, end: Date.now(), goal: goalHours });
+  window.localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(history));
+}
+
+function dateKey(date) {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+}
+
+function changeMonth(offset) {
+  calendarDate = new Date(calendarDate.getFullYear(), calendarDate.getMonth() + offset, 1);
+  selectedDate = dateKey(calendarDate);
+  renderCalendar();
+}
+
+function renderCalendar() {
+  const year = calendarDate.getFullYear();
+  const month = calendarDate.getMonth();
+  calendarMonth.textContent = `${year}년 ${month + 1}월`;
+  calendarGrid.replaceChildren();
+  const records = startTime == null ? history : [...history, { start: startTime, end: null, goal: goalHours }];
+  const firstDay = new Date(year, month, 1).getDay();
+  const days = new Date(year, month + 1, 0).getDate();
+  for (let i = 0; i < firstDay; i++) {
+    const blank = document.createElement("span");
+    calendarGrid.appendChild(blank);
+  }
+  for (let day = 1; day <= days; day++) {
+    const key = dateKey(new Date(year, month, day));
+    const count = records.filter((record) => dateKey(new Date(record.start)) === key).length;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "calendar-day";
+    button.classList.toggle("selected", key === selectedDate);
+    button.classList.toggle("has-record", count > 0);
+    button.setAttribute("aria-label", `${month + 1}월 ${day}일, 단식 기록 ${count}개`);
+    button.setAttribute("aria-pressed", String(key === selectedDate));
+    button.textContent = String(day);
+    button.addEventListener("click", () => { selectedDate = key; renderCalendar(); });
+    calendarGrid.appendChild(button);
+  }
+  renderHistory(records);
+}
+
+function renderHistory(records) {
+  const [year, month, day] = selectedDate.split("-").map(Number);
+  historyDate.textContent = `${year}년 ${month}월 ${day}일`;
+  historyList.replaceChildren();
+  const entries = records.filter((record) => dateKey(new Date(record.start)) === selectedDate).sort((a, b) => b.start - a.start);
+  if (!entries.length) {
+    const empty = document.createElement("p");
+    empty.className = "history-empty";
+    empty.textContent = "이날 시작한 단식 기록이 없어요.";
+    historyList.appendChild(empty);
+    return;
+  }
+  entries.forEach((record) => {
+    const item = document.createElement("div");
+    item.className = "history-entry";
+    const duration = Math.max(0, (record.end ?? Date.now()) - record.start);
+    const totalMinutes = Math.floor(duration / 60000);
+    const title = document.createElement("strong");
+    title.textContent = `${Math.floor(totalMinutes / 60)}시간 ${totalMinutes % 60}분 · ${record.end == null ? "진행 중" : duration >= record.goal * 3600000 ? "목표 달성" : "종료"}`;
+    const detail = document.createElement("span");
+    detail.textContent = `${formatStartTime(record.start)} 시작 · 목표 ${record.goal}시간`;
+    item.append(title, detail);
+    historyList.appendChild(item);
+  });
 }
 
 async function installApp() {
@@ -152,6 +307,12 @@ function stopTimer() {
 }
 
 function render() {
+  renderGoal();
+  const currentMinute = Math.floor(Date.now() / 60000);
+  if (startTime != null && currentMinute !== lastHistoryMinute) {
+    lastHistoryMinute = currentMinute;
+    renderHistory([...history, { start: startTime, end: null, goal: goalHours }]);
+  }
   if (startTime == null) {
     timerElement.textContent = "00:00:00";
     startTimeTextElement.textContent = "아직 기록 없음";
@@ -195,6 +356,31 @@ function render() {
   progressFillElement.style.width = `${progress}%`;
 
   updateMilestoneStates(elapsedHours);
+}
+
+function renderGoal() {
+  if (startTime == null) {
+    goalStatus.textContent = "식사 시간을 기록하면 목표까지 남은 시간이 표시됩니다.";
+    goalEndTime.textContent = "";
+    goalProgressFill.style.width = "0%";
+    goalProgress.setAttribute("aria-valuenow", "0");
+    return;
+  }
+  const duration = goalHours * 60 * 60 * 1000;
+  const elapsed = Math.max(0, Date.now() - startTime);
+  const remaining = Math.max(0, duration - elapsed);
+  const progress = Math.min(100, Math.floor((elapsed / duration) * 100));
+  if (remaining === 0) {
+    goalStatus.textContent = `${goalHours}시간 목표를 달성했어요!`;
+  } else {
+    const seconds = Math.ceil(remaining / 1000);
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    goalStatus.textContent = `목표까지 ${hours}시간 ${minutes}분 ${seconds % 60}초 남았어요`;
+  }
+  goalEndTime.textContent = `목표 시각 · ${formatStartTime(startTime + duration)}`;
+  goalProgressFill.style.width = `${progress}%`;
+  goalProgress.setAttribute("aria-valuenow", String(progress));
 }
 
 function getStage(hours) {
